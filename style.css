@@ -1,0 +1,153 @@
+body {
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.texto {
+    position: absolute;
+}
+
+/* Área do jogo */
+#jogo {
+    width: 800px;
+    height: 450px;
+    background-color: #87CEEB;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Jogador */
+#jogador {
+    background-image: url(Sprites/Player/Player_Parado.png);
+    background-size: 100% 100%;
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+
+    left: 50px;
+    top: 350px;
+    width: 64px;
+    height: 64px;
+    z-index: 0;
+    position: absolute;
+}
+
+.inimigo{
+    background-image: url(Sprites/Player/Inimigo_Pug.png);
+    background-size: 100% 100%;
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+
+    width: 76px;
+    height: 64px;
+    z-index: 0;
+    position: absolute;
+}
+
+/* Cenário de fundo */
+#cenario{
+    position: absolute;
+    inset: 0; /* Ocupa o jogo inteiro*/
+    background: linear-gradient(#5ab4f0, #cdefff);
+    z-index: 0;
+}
+
+#sol {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    width: 72px;
+    height: 72px;
+    filter: drop-shadow(0 0 8px rgba(255, 217, 59, 0.9));
+    animation: pulsar 3s ease-in-out infinite alternate;
+}
+
+.sol-raios, .sol-corpo{
+    position: absolute;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.sol-raios {
+    inset: -37px;
+    background-image: url(Sprites/Sol_Raios.png);
+    animation: girar 12s linear infinite;
+}
+
+.sol-corpo {
+    inset: 0;
+    scale: 1.9;
+    background-image: url("Sprites/Sol.png");
+}
+
+@keyframes girar {
+    to { rotate: 360deg; }
+}
+
+@keyframes pulsar {
+    to { scale: 1.1; }
+}
+
+.nuvem {
+    top: var(--top);
+    left: -40px;
+    width: 170px;
+    height: 100px;
+    position: absolute;
+
+    background: url("Sprites/Nuvens.png") center / contain no-repeat;
+    animation: mov_nuvens 30s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes mov_nuvens {
+    from { translate: -150px; }
+    to   { translate: 850px; }
+}
+
+/* Plataformas */
+.plataforma {
+    width: 160px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 40px; /* reserva 20px de cada lado */
+
+    background-image:
+        url("Sprites/Grama_Borda_Esquerda.png"),
+        url("Sprites/Grama_Borda_Direita.png"),
+        url("Sprites/Grama_Meio.png");
+
+    background-origin:
+        border-box,
+        border-box,
+        content-box;   /* o meio começa depois dos 20px */
+
+    background-clip:
+        border-box,
+        border-box,
+        content-box;   /* e não é desenhado fora dessa área */
+    
+    background-position:
+        left center,
+        right center,
+        left center;
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        repeat-x;
+
+    background-size:
+        40px 100%,
+        40px 100%,
+        auto 100%;
+
+    z-index: 0;
+
+    position: absolute;
+}

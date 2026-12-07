@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Joguinho</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="jogo">
+
+        <!-- Cenario -->
+        <div id="cenario">
+
+            <div id="sol">
+                <div class="sol-raios"></div>
+                <div class="sol-corpo"></div>
+            </div>
+
+            <div class="nuvem" style="--top: 200px; --delay: -7s;"></div>
+            <div class="nuvem" style="--top: 130px; --delay: -15s;"></div>
+            <div class="nuvem" style="--top: 180px; --delay: -24s;"></div>
+            <div class="nuvem" style="--top: 60px;  --delay: 0s;"></div>
+        </div>
+
+        <!-- Jogador -->
+        <div class="geral" id="jogador"></div>
+
+        <!-- Chão -->
+        <div class="geral" id="chao"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
