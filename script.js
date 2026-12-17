@@ -336,7 +336,7 @@ grama.set_platform_scales(4000, 40);
 grama - this.altura/8
 
 // Texto no canto
-let debugTxt = new Text();
+//let debugTxt = new Text();
 
 // Atualização do jogo
 function atualizar(){

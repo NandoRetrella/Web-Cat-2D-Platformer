@@ -147,7 +147,52 @@ body {
         40px 100%,
         auto 100%;
 
-    z-index: 0;
+    z-index: 1;
 
     position: absolute;
+}
+
+/* --- MENU INICIAL ---*/
+
+#logo {
+    transform-origin: center center;
+    width: 500px;
+    float: none;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+a {
+    transform-origin: left center;
+    display: inline-block;
+    font-size: 40px;
+    left: 20px;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    position: relative;
+    z-index: 1;
+    -webkit-text-stroke: 4px black; /* espessura e cor do contorno */
+    paint-order: stroke fill; 
+}
+
+a:hover {
+    transform: scale(1.2);
+}
+
+#btMenu {
+    transform-origin: left top;
+    font-size: 25px;
+    left: 5px;
+}
+
+@keyframes aumentar {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
 }
