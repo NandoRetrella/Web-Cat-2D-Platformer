@@ -27,10 +27,20 @@ body {
     background-position: 0px 0px;
     background-repeat: no-repeat;
 
-    left: 50px;
-    top: 350px;
     width: 64px;
     height: 64px;
+    z-index: 0;
+    position: absolute;
+}
+
+.bandeira {
+    background-image: url(Sprites/Cenario/Bandeira.png);
+    background-size: 100% 100%;
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+
+    width: 32px;
+    height: 48px;
     z-index: 0;
     position: absolute;
 }
